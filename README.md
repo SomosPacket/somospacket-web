@@ -34,3 +34,4 @@ El formulario usa **[FormSubmit](https://formsubmit.co)**, gratuito y sin cuenta
 Para cambiar el correo de destino, reemplaza `hola@somospacket.com` en los atributos `action` y `data-ajax` del `<form id="form-diagnostico">` en `index.html`.
 
 **Alternativa con Formspree** (panel con historial de mensajes, 50 envíos/mes gratis): crea un formulario en [formspree.io](https://formspree.io) con destino `hola@somospacket.com`, copia su dirección (`https://formspree.io/f/xxxxxxx`) y ponla en `action` y `data-ajax` del formulario. No hace falta tocar el JavaScript.
+Sitio web de Packet
