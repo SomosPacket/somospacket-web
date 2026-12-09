@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://somospacket.com/sitemap.xml
