@@ -271,7 +271,9 @@
               </div>
               <div class="field">
                 <label for="f-celular">Celular</label>
-                <input type="tel" id="f-celular" name="celular" autocomplete="tel" inputmode="tel">
+                <input type="tel" id="f-celular" name="celular" autocomplete="tel" inputmode="tel" required
+                       pattern="^\+?[0-9\s\-]{10,16}$" title="Escribe un celular de 10 dígitos, por ejemplo 300 123 4567"
+                       placeholder="300 123 4567">
               </div>
               <div class="field field-full">
                 <label for="f-mensaje">Mensaje</label>
