@@ -61,7 +61,8 @@
   var statusEl = form.querySelector(".form-status");
   var submitBtn = form.querySelector('button[type="submit"]');
   var success = form.parentNode.querySelector(".form-success");
-  var endpoint = form.getAttribute("data-ajax") || form.action;
+  var TIMEOUT_MS = 15000;
+  var ERROR_HTML = 'No pudimos enviar tu mensaje. Escríbenos a <a href="mailto:hola@somospacket.com">hola@somospacket.com</a> y te respondemos.';
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -72,25 +73,25 @@
       return;
     }
 
-    var data = {};
-    new FormData(form).forEach(function (value, key) { data[key] = value; });
-    if (data._honey) return; // bot
+    if (form.elements["bot-field"].value) return; // bot
 
     var btnText = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = "Enviando…";
 
-    fetch(endpoint, {
+    // Netlify Forms: POST a "/" con los campos codificados como formulario.
+    // Si el servidor no responde en 15 s, se cancela y se muestra el error.
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+
+    fetch("/", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(data)
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString(),
+      signal: controller.signal
     })
       .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (json) {
-          // FormSubmit responde { success: "true" }; Formspree responde { ok: true }
-          var ok = res.ok && json.success !== "false" && json.success !== false;
-          if (!ok) throw new Error(json.message || "Error de envío");
-        });
+        if (!res.ok) throw new Error("Error de envío: " + res.status);
       })
       .then(function () {
         form.reset();
@@ -99,9 +100,10 @@
         success.focus();
       })
       .catch(function () {
-        statusEl.innerHTML = 'No pudimos enviar tu mensaje. Intenta de nuevo o escríbenos a <a href="mailto:hola@somospacket.com">hola@somospacket.com</a>.';
+        statusEl.innerHTML = ERROR_HTML;
       })
       .finally(function () {
+        clearTimeout(timer);
         submitBtn.disabled = false;
         submitBtn.textContent = btnText;
       });
