@@ -245,18 +245,15 @@
 
         <div class="card card-white form-card">
           <!--
-            El formulario envía a hola@somospacket.com con FormSubmit (formsubmit.co).
-            Ver README.md para activarlo o cambiarlo por Formspree.
+            El formulario usa Netlify Forms (data-netlify). Las notificaciones
+            por correo se configuran en Netlify: Forms → Form notifications.
           -->
-          <form id="form-diagnostico" class="form"
-                action="https://formsubmit.co/hola@somospacket.com" method="POST"
-                data-ajax="https://formsubmit.co/ajax/hola@somospacket.com">
-            <input type="hidden" name="_subject" value="Nuevo diagnóstico desde somospacket.com">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
+          <form id="form-diagnostico" class="form" name="diagnostico" method="POST"
+                data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="diagnostico">
             <div class="hp" aria-hidden="true">
-              <label for="f-honey">No llenar este campo</label>
-              <input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off">
+              <label for="f-bot">No llenar este campo</label>
+              <input type="text" id="f-bot" name="bot-field" tabindex="-1" autocomplete="off">
             </div>
 
             <div class="form-grid">

@@ -23,14 +23,11 @@ Todos los textos están en `index.html`, en el orden en que aparecen en la pági
 - Preguntas frecuentes: cada pregunta es un bloque `<details>`; la pregunta va en `<summary>` y la respuesta en `<p>`. El atributo `open` deja la pregunta abierta al cargar.
 - El título y la descripción para Google y redes están en las etiquetas `<title>` y `<meta>` del inicio de `index.html`.
 
-## Conectar el formulario
+## Formulario
 
-El formulario usa **[FormSubmit](https://formsubmit.co)**, gratuito y sin cuenta: envía cada solicitud a `hola@somospacket.com`.
+El formulario de diagnóstico usa **Netlify Forms**. Netlify lo detecta solo al publicar el sitio, gracias al atributo `data-netlify="true"` del `<form name="diagnostico">` en `index.html`; no hay que conectar ningún servicio externo.
 
-1. Publica el sitio y envía el formulario una vez.
-2. Llegará a `hola@somospacket.com` un correo de FormSubmit pidiendo activar el formulario. Haz clic en **Activate Form**.
-3. Desde ese momento, cada envío llega a ese correo y la página muestra el mensaje de confirmación.
-
-Para cambiar el correo de destino, reemplaza `hola@somospacket.com` en los atributos `action` y `data-ajax` del `<form id="form-diagnostico">` en `index.html`.
-
-**Alternativa con Formspree** (panel con historial de mensajes, 50 envíos/mes gratis): crea un formulario en [formspree.io](https://formspree.io) con destino `hola@somospacket.com`, copia su dirección (`https://formspree.io/f/xxxxxxx`) y ponla en `action` y `data-ajax` del formulario. No hace falta tocar el JavaScript.
+- **Ver los mensajes:** en el panel de Netlify, sección **Forms → diagnostico**.
+- **Recibirlos por correo:** en el panel de Netlify, **Forms → Form notifications**, agrega una notificación por correo hacia `hola@somospacket.com` (o el correo que prefieras).
+- **Antispam:** el campo oculto `bot-field` es una trampa para bots; Netlify descarta los envíos que lo traen lleno.
+- Si el envío falla o tarda más de 15 segundos, la página muestra un mensaje de error con el correo de contacto y el botón vuelve a funcionar.
