@@ -337,6 +337,7 @@ a { color: inherit; }
 .step-ink { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .step-ink .step-num { color: var(--signal); }
 .step-ink .card-text { color: var(--text-light-2); }
+.steps + .card-text { margin-top: 32px; }
 
 /* ---------- Preguntas ---------- */
 
