@@ -278,7 +278,7 @@
             El formulario usa Netlify Forms (data-netlify). Las notificaciones
             por correo se configuran en Netlify: Forms → Form notifications.
           -->
-          <form id="form-diagnostico" class="form" name="diagnostico" method="POST"
+          <form id="form-diagnostico" class="form" name="diagnostico" method="POST" action="/gracias"
                 data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="diagnostico">
             <div class="hp" aria-hidden="true">
@@ -322,13 +322,15 @@
               <input type="checkbox" id="f-autorizacion" name="autorizacion_datos" value="Acepto" required autocomplete="off">
               <label for="f-autorizacion">Autorizo a Packet Full Commerce SAS a tratar mis datos personales según su <a href="/politica-de-datos" target="_blank" rel="noopener">Política de Tratamiento de Datos</a>.</label>
             </div>
-            <button type="submit" class="btn btn-ink">Agenda tu diagnóstico</button>
+            <button type="submit" class="btn btn-ink">Continuar para agendar</button>
             <p class="form-status" role="status" aria-live="polite"></p>
           </form>
           <div class="form-success" hidden tabindex="-1">
             <span class="dot-signal" aria-hidden="true"></span>
-            <h3>¡Recibimos tu mensaje!</h3>
-            <p>Te escribiremos pronto para agendar tu diagnóstico.</p>
+            <h3>Recibimos tus datos</h3>
+            <p>Ahora escoge la fecha y hora de tu diagnóstico de 30 minutos.</p>
+            <a class="btn btn-ink" id="calendly-link" href="https://calendly.com/joselyn-somospacket/30min" target="_blank" rel="noopener">Escoge fecha y hora</a>
+            <p class="form-note">Si prefieres, también te escribimos a tu correo para coordinar.</p>
           </div>
         </div>
       </div>

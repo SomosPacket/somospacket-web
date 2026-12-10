@@ -5,3 +5,6 @@ https://www.somospacket.com/*  https://somospacket.com/:splat   301!
 
 # Página de política de datos: se sirve en /politica-de-datos sin la extensión .html.
 /politica-de-datos   /politica-de-datos.html   200
+
+# Página de confirmación del formulario (action="/gracias"); no se indexa.
+/gracias   /gracias.html   200

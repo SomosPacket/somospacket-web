@@ -442,8 +442,11 @@ a { color: inherit; }
 
 .form-success { text-align: left; padding: 24px 0; }
 .form-success:focus { outline: none; }
+.form-success h1,
 .form-success h3 { font-size: 1.75rem; font-weight: 700; margin-bottom: 12px; }
 .form-success p { color: var(--gray); }
+.form-success .btn { margin-top: 24px; }
+.form-success .form-note { margin-top: 16px; font-size: 0.875rem; }
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
