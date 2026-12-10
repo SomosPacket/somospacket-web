@@ -37,6 +37,16 @@
      antiguos y mueve el foco a la sección para lectores de pantalla) */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function scrollToSection(target, url) {
+    var header = document.querySelector(".site-header");
+    var offset = header ? header.offsetHeight : 0;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: Math.max(top, 0), behavior: reduceMotion ? "auto" : "smooth" });
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    history.pushState(null, "", url);
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener("click", function (e) {
       var id = link.getAttribute("href");
@@ -44,13 +54,7 @@
       var target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      var header = document.querySelector(".site-header");
-      var offset = header ? header.offsetHeight : 0;
-      var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top: Math.max(top, 0), behavior: reduceMotion ? "auto" : "smooth" });
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
-      history.pushState(null, "", id);
+      scrollToSection(target, id);
     });
   });
 
@@ -61,6 +65,30 @@
   var statusEl = form.querySelector(".form-status");
   var submitBtn = form.querySelector('button[type="submit"]');
   var success = form.parentNode.querySelector(".form-success");
+  /* ---------- Servicio de interés ----------
+     Los botones «Quiero Full Commerce» y «Quiero Boost» llevan a
+     ?servicio=...#diagnostico. Sin JavaScript, la página carga en el
+     formulario con «Aún no lo sé»; con JavaScript, se preselecciona el
+     servicio y se baja al formulario sin recargar. */
+  var SERVICIOS = { "full-commerce": "Packet Full Commerce", "boost": "Packet Boost" };
+  var servicioSelect = form.elements.servicio;
+
+  function preseleccionarServicio(clave) {
+    if (servicioSelect && SERVICIOS[clave]) servicioSelect.value = SERVICIOS[clave];
+  }
+
+  preseleccionarServicio(new URLSearchParams(window.location.search).get("servicio"));
+
+  document.querySelectorAll("a[data-servicio]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var target = document.getElementById("diagnostico");
+      if (!target) return;
+      e.preventDefault();
+      preseleccionarServicio(link.getAttribute("data-servicio"));
+      scrollToSection(target, link.getAttribute("href"));
+    });
+  });
+
   var TIMEOUT_MS = 15000;
   var ERROR_HTML = 'No pudimos enviar tu mensaje. Escríbenos a <a href="mailto:hola@somospacket.com">hola@somospacket.com</a> y te respondemos.';
 
