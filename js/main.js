@@ -91,6 +91,7 @@
 
   var TIMEOUT_MS = 15000;
   var CALENDLY_URL = "https://calendly.com/joselyn-somospacket/30min";
+  var REDIRECT_MS = 3000;
   var calendlyLink = document.getElementById("calendly-link");
   var ERROR_HTML = 'No pudimos enviar tu mensaje. Escríbenos a <a href="mailto:hola@somospacket.com">hola@somospacket.com</a> y te respondemos.';
 
@@ -124,16 +125,17 @@
         if (!res.ok) throw new Error("Error de envío: " + res.status);
       })
       .then(function () {
-        // Calendly con nombre y correo ya llenos (solo tras un envío exitoso)
-        if (calendlyLink) {
-          calendlyLink.href = CALENDLY_URL +
-            "?name=" + encodeURIComponent(form.elements.nombre.value) +
-            "&email=" + encodeURIComponent(form.elements.email.value);
-        }
+        // Solo tras un envío exitoso: Calendly con nombre y correo ya llenos,
+        // en la misma pestaña, a los 3 s (o de inmediato con «Ir ahora»).
+        var calendlyUrl = CALENDLY_URL +
+          "?name=" + encodeURIComponent(form.elements.nombre.value) +
+          "&email=" + encodeURIComponent(form.elements.email.value);
+        if (calendlyLink) calendlyLink.href = calendlyUrl;
         form.reset();
         form.hidden = true;
         success.hidden = false;
         success.focus();
+        setTimeout(function () { window.location.href = calendlyUrl; }, REDIRECT_MS);
       })
       .catch(function () {
         statusEl.innerHTML = ERROR_HTML;
